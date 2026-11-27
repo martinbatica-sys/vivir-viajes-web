@@ -871,6 +871,7 @@ const UI = {
     "rsv.reservar-btn":"Reservar",
     "rsv.corredor":"corredor","rsv.corredores-pl":"corredores",
     "rsv.hint-vuelos":"Completá los datos de vuelo marcados.",
+    "rsv.hint-48hs":"Faltan menos de 48 hs para tu traslado, así que ya no se puede pagar online. Escribinos con el botón de WhatsApp y te lo confirmamos.",
     "rsv.hint-datos":"Completá nombre, email, teléfono y hotel.",
     "rsv.hint-email":"Ingresá un email válido.",
     "rsv.redirigiendo":"Redirigiendo...",
@@ -958,6 +959,7 @@ const UI = {
     "rsv.reservar-btn":"Book",
     "rsv.corredor":"runner","rsv.corredores-pl":"runners",
     "rsv.hint-vuelos":"Fill in the marked flight details.",
+    "rsv.hint-48hs":"Your transfer is less than 48 hs away, so online payment is no longer available. Message us with the WhatsApp button and we'll confirm it.",
     "rsv.hint-datos":"Fill in your name, email, phone and hotel.",
     "rsv.hint-email":"Enter a valid email.",
     "rsv.redirigiendo":"Redirecting...",
@@ -1045,6 +1047,7 @@ const UI = {
     "rsv.reservar-btn":"Reservar",
     "rsv.corredor":"corredor","rsv.corredores-pl":"corredores",
     "rsv.hint-vuelos":"Preencha os dados de voo marcados.",
+    "rsv.hint-48hs":"Faltam menos de 48 horas para o seu traslado, então o pagamento online não está mais disponível. Fale conosco pelo botão de WhatsApp e confirmamos.",
     "rsv.hint-datos":"Preencha nome, email, telefone e hotel.",
     "rsv.hint-email":"Digite um email válido.",
     "rsv.redirigiendo":"Redirecionando...",
@@ -1430,6 +1433,18 @@ function validateStep2(d){
   return null;
 }
 
+// El pago online cierra 48 hs antes del primer traslado; despues se reserva
+// solo por WhatsApp. Hora fija de Argentina (-03:00) para no depender del
+// huso horario del corredor. api/create-preference.js aplica la misma regla.
+const MIN_ADVANCE_HS = 48;
+function firstTransferTime(d){
+  const times = [[d.fechaIn, d.horarioLlegada], [d.fechaOut, d.horarioSalida]]
+    .filter(([f, h]) => f && h)
+    .map(([f, h]) => new Date(f + "T" + h + ":00-03:00").getTime())
+    .filter(n => !isNaN(n));
+  return times.length ? Math.min(...times) : null;
+}
+
 function buildDetalleWa(d){
   const isIda = state.tramo === "ida";
   const tramoLabel = isIda ? t("rsv.ida") : t("rsv.idavuelta");
@@ -1491,6 +1506,11 @@ document.getElementById("btn-pagar").addEventListener("click", async ()=>{
   const err = validateStep2(d);
   if (err) { document.getElementById("rsv-hint").textContent = err; return; }
   if (!state.tc) { document.getElementById("rsv-hint").textContent = t("hint.acepta-tc"); return; }
+  const first = firstTransferTime(d);
+  if (first !== null && first - Date.now() < MIN_ADVANCE_HS * 3600000) {
+    document.getElementById("rsv-hint").textContent = t("rsv.hint-48hs");
+    return;
+  }
   document.getElementById("rsv-hint").textContent = "";
 
   const btn = document.getElementById("btn-pagar");

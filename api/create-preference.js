@@ -199,6 +199,16 @@ async function handleElCruce(req, res, { origin, externalReference, MP_ACCESS_TO
     return res.status(400).json({ error: 'Faltan datos de la reserva' });
   }
 
+  // El pago online cierra 48 hs antes del primer traslado (hora de Argentina);
+  // despues se reserva solo por WhatsApp. Misma regla que elcruce.html.
+  const legTimes = [[fechaIn, horarioLlegada], [fechaOut, horarioSalida]]
+    .filter(([f, h]) => f && h)
+    .map(([f, h]) => Date.parse(`${f}T${h}:00-03:00`))
+    .filter(n => !isNaN(n));
+  if (legTimes.length && Math.min(...legTimes) - Date.now() < 48 * 3600 * 1000) {
+    return res.status(400).json({ error: 'El pago online cierra 48 hs antes del traslado. Escribinos por WhatsApp para reservar.' });
+  }
+
   const priced = computeElCruceTotal({ tramo, pax });
   if (!priced.ok) {
     console.error('No se pudo validar el precio del traslado El Cruce', { tramo, pax, reason: priced.reason });
