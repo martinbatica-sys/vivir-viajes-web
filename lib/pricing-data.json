@@ -441,8 +441,27 @@
     }
   },
   "isla-victoria": {
-    "seasonal": false,
-    "temporadas": null,
+    "seasonal": true,
+    "temporadas": [
+      {
+        "key": "t2026",
+        "rangos": [
+          [
+            "2026-01-01",
+            "2026-12-31"
+          ]
+        ]
+      },
+      {
+        "key": "t2027",
+        "rangos": [
+          [
+            "2027-01-01",
+            "2027-06-30"
+          ]
+        ]
+      }
+    ],
     "traslado": true,
     "lagoFrias": false,
     "opciones": {
@@ -470,21 +489,41 @@
           }
         ],
         "precios": {
-          "adulto": {
-            "sin": 140000,
-            "con": 162000
+          "t2026": {
+            "adulto": {
+              "sin": 140000,
+              "con": 162000
+            },
+            "menor": {
+              "sin": 70000,
+              "con": 92000
+            },
+            "jubilado": {
+              "sin": 70000,
+              "con": 92000
+            },
+            "infante": {
+              "sin": 0,
+              "con": 0
+            }
           },
-          "menor": {
-            "sin": 70000,
-            "con": 92000
-          },
-          "jubilado": {
-            "sin": 70000,
-            "con": 92000
-          },
-          "infante": {
-            "sin": 0,
-            "con": 0
+          "t2027": {
+            "adulto": {
+              "sin": 164000,
+              "con": 190000
+            },
+            "menor": {
+              "sin": 82000,
+              "con": 108000
+            },
+            "jubilado": {
+              "sin": 82000,
+              "con": 108000
+            },
+            "infante": {
+              "sin": 0,
+              "con": 0
+            }
           }
         },
         "preciosLF": null,
@@ -496,8 +535,27 @@
     }
   },
   "puerto-blest": {
-    "seasonal": false,
-    "temporadas": null,
+    "seasonal": true,
+    "temporadas": [
+      {
+        "key": "t2026",
+        "rangos": [
+          [
+            "2026-01-01",
+            "2026-12-31"
+          ]
+        ]
+      },
+      {
+        "key": "t2027",
+        "rangos": [
+          [
+            "2027-01-01",
+            "2027-06-30"
+          ]
+        ]
+      }
+    ],
     "traslado": true,
     "lagoFrias": true,
     "opciones": {
@@ -525,28 +583,56 @@
           }
         ],
         "precios": {
-          "adulto": {
-            "sin": 140000,
-            "con": 162000
+          "t2026": {
+            "adulto": {
+              "sin": 140000,
+              "con": 162000
+            },
+            "menor": {
+              "sin": 70000,
+              "con": 92000
+            },
+            "jubilado": {
+              "sin": 70000,
+              "con": 92000
+            },
+            "infante": {
+              "sin": 0,
+              "con": 0
+            }
           },
-          "menor": {
-            "sin": 70000,
-            "con": 92000
-          },
-          "jubilado": {
-            "sin": 70000,
-            "con": 92000
-          },
-          "infante": {
-            "sin": 0,
-            "con": 0
+          "t2027": {
+            "adulto": {
+              "sin": 164000,
+              "con": 190000
+            },
+            "menor": {
+              "sin": 82000,
+              "con": 108000
+            },
+            "jubilado": {
+              "sin": 82000,
+              "con": 108000
+            },
+            "infante": {
+              "sin": 0,
+              "con": 0
+            }
           }
         },
         "preciosLF": {
-          "adulto": 54000,
-          "menor": 27000,
-          "jubilado": 27000,
-          "infante": 0
+          "t2026": {
+            "adulto": 54000,
+            "menor": 27000,
+            "jubilado": 27000,
+            "infante": 0
+          },
+          "t2027": {
+            "adulto": 64000,
+            "menor": 32000,
+            "jubilado": 32000,
+            "infante": 0
+          }
         },
         "groupDiscount": null
       }
