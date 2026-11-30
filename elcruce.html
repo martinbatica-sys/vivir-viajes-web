@@ -177,6 +177,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .rsv-row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:end}
   .rsv-row3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,.85fr);gap:.7rem;align-items:end}
   .rsv-row3 input{height:46px}
+  .rsv-48hs{font-size:.78rem;color:var(--ink-soft);margin:-.2rem 0 .9rem;line-height:1.45}
+  .rsv-48hs a{color:var(--gold-dark);font-weight:700}
   .step{display:flex;flex-direction:column;gap:1.1rem}
 
   /* ---------- Calendario (portado de excursion.html / index.html) ---------- */
@@ -551,6 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <input type="time" id="f-horario-salida">
           </div>
         </div>
+        <p class="rsv-48hs" data-i18n-html="rsv.nota-48hs">La reserva online cierra 48 hs antes del traslado. Si llegás antes, <a href="https://wa.me/5492944539672?text=Hola%20Vivir%20Viajes%2C%20quiero%20reservar%20el%20traslado%20de%20El%20Cruce%20para%20las%20pr%C3%B3ximas%2048%20hs" target="_blank" rel="noopener">escribinos por WhatsApp</a>.</p>
 
         <div class="rsv-row2">
           <div class="field">
@@ -872,6 +875,7 @@ const UI = {
     "rsv.corredor":"corredor","rsv.corredores-pl":"corredores",
     "rsv.hint-vuelos":"Completá los datos de vuelo marcados.",
     "rsv.hint-48hs":"Faltan menos de 48 hs para tu traslado, así que ya no se puede pagar online. Escribinos con el botón de WhatsApp y te lo confirmamos.",
+    "rsv.nota-48hs":"La reserva online cierra 48 hs antes del traslado. Si llegás antes, <a href=\"https://wa.me/5492944539672?text=Hola%20Vivir%20Viajes%2C%20quiero%20reservar%20el%20traslado%20de%20El%20Cruce%20para%20las%20pr%C3%B3ximas%2048%20hs\" target=\"_blank\" rel=\"noopener\">escribinos por WhatsApp</a>.",
     "rsv.hint-datos":"Completá nombre, email, teléfono y hotel.",
     "rsv.hint-email":"Ingresá un email válido.",
     "rsv.redirigiendo":"Redirigiendo...",
@@ -960,6 +964,7 @@ const UI = {
     "rsv.corredor":"runner","rsv.corredores-pl":"runners",
     "rsv.hint-vuelos":"Fill in the marked flight details.",
     "rsv.hint-48hs":"Your transfer is less than 48 hs away, so online payment is no longer available. Message us with the WhatsApp button and we'll confirm it.",
+    "rsv.nota-48hs":"Online booking closes 48 hs before the transfer. Arriving sooner? <a href=\"https://wa.me/5492944539672?text=Hi%20Vivir%20Viajes%2C%20I%27d%20like%20to%20book%20the%20El%20Cruce%20transfer%20within%20the%20next%2048%20hs\" target=\"_blank\" rel=\"noopener\">Message us on WhatsApp</a>.",
     "rsv.hint-datos":"Fill in your name, email, phone and hotel.",
     "rsv.hint-email":"Enter a valid email.",
     "rsv.redirigiendo":"Redirecting...",
@@ -1048,6 +1053,7 @@ const UI = {
     "rsv.corredor":"corredor","rsv.corredores-pl":"corredores",
     "rsv.hint-vuelos":"Preencha os dados de voo marcados.",
     "rsv.hint-48hs":"Faltam menos de 48 horas para o seu traslado, então o pagamento online não está mais disponível. Fale conosco pelo botão de WhatsApp e confirmamos.",
+    "rsv.nota-48hs":"A reserva online fecha 48 horas antes do traslado. Chega antes disso? <a href=\"https://wa.me/5492944539672?text=Ol%C3%A1%20Vivir%20Viajes%2C%20quero%20reservar%20o%20traslado%20do%20El%20Cruce%20para%20as%20pr%C3%B3ximas%2048%20horas\" target=\"_blank\" rel=\"noopener\">Fale conosco pelo WhatsApp</a>.",
     "rsv.hint-datos":"Preencha nome, email, telefone e hotel.",
     "rsv.hint-email":"Digite um email válido.",
     "rsv.redirigiendo":"Redirecionando...",
@@ -1202,8 +1208,18 @@ function createDatePicker(prefix, minDateFn, maxDateFn) {
 
   return { get value() { return selected; } };
 }
-const fechaInPicker = createDatePicker("f-fecha-in", () => "2026-12-01", () => "2026-12-15");
-const fechaOutPicker = createDatePicker("f-fecha-out", () => "2026-12-01", () => "2026-12-15");
+// El pago online cierra 48 hs antes del primer traslado; despues se reserva
+// solo por WhatsApp. Hora fija de Argentina (-03:00) para no depender del
+// huso horario del corredor. api/create-preference.js aplica la misma regla.
+const MIN_ADVANCE_HS = 48;
+// Primer dia elegible en el calendario: el de dentro de 48 hs en Argentina.
+// Ese dia queda habilitado; la hora exacta la controla firstTransferTime al pagar.
+function minBookableDate(){
+  const arDate = new Date(Date.now() + MIN_ADVANCE_HS * 3600000 - 3 * 3600000).toISOString().slice(0, 10);
+  return arDate > "2026-12-01" ? arDate : "2026-12-01";
+}
+const fechaInPicker = createDatePicker("f-fecha-in", minBookableDate, () => "2026-12-15");
+const fechaOutPicker = createDatePicker("f-fecha-out", minBookableDate, () => "2026-12-15");
 
 const state = {
   tramo: "idavuelta", // 'ida' | 'idavuelta'
@@ -1433,10 +1449,6 @@ function validateStep2(d){
   return null;
 }
 
-// El pago online cierra 48 hs antes del primer traslado; despues se reserva
-// solo por WhatsApp. Hora fija de Argentina (-03:00) para no depender del
-// huso horario del corredor. api/create-preference.js aplica la misma regla.
-const MIN_ADVANCE_HS = 48;
 function firstTransferTime(d){
   const times = [[d.fechaIn, d.horarioLlegada], [d.fechaOut, d.horarioSalida]]
     .filter(([f, h]) => f && h)
