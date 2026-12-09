@@ -33,42 +33,6 @@
       }
     }
   },
-  "cabalgata-wesley": {
-    "seasonal": false,
-    "temporadas": null,
-    "traslado": false,
-    "lagoFrias": false,
-    "opciones": {
-      "campanario": {
-        "cats": [
-          {
-            "key": "pp",
-            "min": 1,
-            "max": null
-          }
-        ],
-        "precios": {
-          "pp": 60000
-        },
-        "preciosLF": null,
-        "groupDiscount": null
-      },
-      "lago-moreno": {
-        "cats": [
-          {
-            "key": "pp",
-            "min": 1,
-            "max": null
-          }
-        ],
-        "precios": {
-          "pp": 90300
-        },
-        "preciosLF": null,
-        "groupDiscount": null
-      }
-    }
-  },
   "neumeyer": {
     "seasonal": true,
     "temporadas": [
@@ -215,7 +179,7 @@
           }
         ],
         "precios": {
-          "pp": 33000
+          "pp": 35000
         },
         "preciosLF": null,
         "groupDiscount": null
@@ -297,7 +261,7 @@
           }
         ],
         "precios": {
-          "pp": 75000
+          "pp": 73000
         },
         "preciosLF": null,
         "groupDiscount": null
@@ -319,7 +283,7 @@
           }
         ],
         "precios": {
-          "pp": 71000
+          "pp": 64000
         },
         "preciosLF": null,
         "groupDiscount": null
@@ -341,7 +305,7 @@
           }
         ],
         "precios": {
-          "pp": 73000
+          "pp": 70000
         },
         "preciosLF": null,
         "groupDiscount": null
@@ -408,8 +372,8 @@
         ],
         "precios": {
           "pp": {
-            "sin": 92500,
-            "con": 99500
+            "sin": 130000,
+            "con": 140000
           }
         },
         "preciosLF": null,
@@ -418,7 +382,6 @@
     }
   },
   "tronador": {
-    "cerrado": true,
     "seasonal": false,
     "temporadas": null,
     "traslado": false,
@@ -433,7 +396,7 @@
           }
         ],
         "precios": {
-          "pp": 71000
+          "pp": 70000
         },
         "preciosLF": null,
         "groupDiscount": null
