@@ -7,6 +7,14 @@ import { insertLead } from '../lib/supabase.js';
 import { rateLimit } from '../lib/rate-limit.js';
 import { sendEmail } from '../lib/notify-email.js';
 
+// Telefonos que ninguna persona real deja: muy cortos, todos el mismo
+// digito (1111111111), un digito seguido de ceros (1000000000) o la
+// secuencia 123456789.
+export function isFakePhone(tel) {
+  const d = String(tel).replace(/\D/g, '');
+  return d.length < 7 || /^(\d)\1+$/.test(d) || /^\d0+$/.test(d) || d.includes('123456789');
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Metodo no permitido' });
@@ -39,6 +47,17 @@ export default async function handler(req, res) {
   const telefono = (b.telefono || '').trim();
   if (!nombre || (!email && !telefono)) {
     return res.status(200).json({ ok: false, error: 'missing_required_fields' });
+  }
+
+  // Bots que llenan el formulario de Agencias como una persona (pasan el
+  // honeypot y no llegan al rate limit) pero dejan un telefono falso como
+  // 1000000000, o envian el formulario en segundos. Igual que el honeypot:
+  // fingimos exito sin guardar nada.
+  const isAgencia = b.excursion === 'Receptivo & Agencias';
+  const tooFast = typeof b.elapsedMs === 'number' && b.elapsedMs < 5000;
+  if (isAgencia && (isFakePhone(telefono) || tooFast)) {
+    console.warn('log-lead: descartado por anti-bots', { telefono, elapsedMs: b.elapsedMs, excursion: b.excursion });
+    return res.status(200).json({ ok: true, id: null });
   }
 
   try {

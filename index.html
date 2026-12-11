@@ -2022,6 +2022,8 @@ function getTracking(){
 }
 
 const recForm = document.getElementById("receptivo-form");
+// Lo usa api/log-lead.js para descartar bots que envian el formulario en segundos.
+const recFormShownAt = Date.now();
 if (recForm) {
   recForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -2051,6 +2053,7 @@ if (recForm) {
           excursion: "Receptivo & Agencias",
           notes,
           hp: document.getElementById("rec-website").value.trim(),
+          elapsedMs: Date.now() - recFormShownAt,
           ...getTracking(),
         }),
       });
