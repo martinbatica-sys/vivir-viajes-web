@@ -36,6 +36,11 @@ export default async function handler(req, res) {
   // el modelo de precios con temporadas y traslado opcional de EXC, asi que
   // se arma su propia preferencia en vez de forzarlo al flujo de abajo.
   if (req.body && req.body.product === 'elcruce') {
+    // El Cruce 2026 termino: la landing redirige al inicio (vercel.json) y
+    // no se toman mas pagos. Para una nueva edicion, mover esta fecha.
+    if (Date.now() >= Date.parse('2026-12-14T00:00:00-03:00')) {
+      return res.status(400).json({ error: 'El Cruce 2026 ya finalizó: no se toman más reservas.' });
+    }
     return handleElCruce(req, res, { origin, externalReference, MP_ACCESS_TOKEN });
   }
 
