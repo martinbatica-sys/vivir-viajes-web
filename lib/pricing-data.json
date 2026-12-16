@@ -290,6 +290,28 @@
       }
     }
   },
+  "vivi-traful": {
+    "seasonal": false,
+    "temporadas": null,
+    "traslado": false,
+    "lagoFrias": false,
+    "opciones": {
+      "tour": {
+        "cats": [
+          {
+            "key": "pp",
+            "min": 1,
+            "max": null
+          }
+        ],
+        "precios": {
+          "pp": 85000
+        },
+        "preciosLF": null,
+        "groupDiscount": null
+      }
+    }
+  },
   "bolson-lago-puelo": {
     "seasonal": false,
     "temporadas": null,

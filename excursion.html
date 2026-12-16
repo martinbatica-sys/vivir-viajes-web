@@ -933,6 +933,7 @@ const GALLERY = {
   "circuito-chico":["fotos/chico-01.jpg","fotos/chico-02.jpg","fotos/chico-03.jpg","fotos/chico-04.jpg",{src:"fotos/chico-05.jpg",pos:"center 85%"},"fotos/chico-06.jpg","fotos/chico-07.jpg","fotos/chico-08.jpg","fotos/chico-09.jpg"],
   "circuito-chico-campanario":["fotos/circuito-chico-campanario-01.jpg","fotos/circuito-chico-campanario-02.jpg","fotos/circuito-chico-campanario-03.jpg","fotos/circuito-chico-campanario-04.jpg","fotos/circuito-chico-campanario-05.jpg","fotos/circuito-chico-campanario-06.jpg","fotos/circuito-chico-campanario-07.jpg","fotos/circuito-chico-campanario-08.jpg"],
   "circuito-grande":["fotos/traful-01.jpg","fotos/traful-02.jpg","fotos/traful-03.jpg","fotos/traful-04.jpg","fotos/traful-05.jpg","fotos/traful-06.jpg","fotos/traful-07.jpg","fotos/traful-08.jpg"],
+  "vivi-traful":["fotos/vivi-traful-01.jpg", "fotos/vivi-traful-02.jpg", "fotos/vivi-traful-03.jpg", "fotos/vivi-traful-04.jpg", "fotos/vivi-traful-05.jpg", "fotos/vivi-traful-06.jpg", "fotos/vivi-traful-07.jpg", "fotos/vivi-traful-08.jpg", "fotos/vivi-traful-09.jpg", "fotos/vivi-traful-10.jpg", "fotos/vivi-traful-11.jpg"],
   "villa-bayo":["fotos/02.jpg","fotos/03.jpg","fotos/06.jpg","fotos/10.jpg","fotos/11.jpg"],
   "campo-tulipanes":["fotos/campo-tulipanes-01.jpg","fotos/campo-tulipanes-02.jpg","fotos/campo-tulipanes-03.jpg","fotos/campo-tulipanes-04.jpg","fotos/campo-tulipanes-05.jpg","fotos/campo-tulipanes-06.jpg"],
   "san-martin":["fotos/sma-01.jpg","fotos/sma-09.jpg","fotos/sma-02.jpg","fotos/sma-03.jpg","fotos/sma-08.jpg","fotos/sma-05.jpg","fotos/sma-06.jpg"],
@@ -1886,6 +1887,50 @@ const EXC = {
     notas:["Horario de Pick Up (estimado): 08:00 hs.","Horario de Drop Off (estimado): 18:00 hs.","Dia completo.","Reservas con mínimo 24 hs de anticipación."],
     cats:[{key:'pp',label:'Por persona',min:1}],precios:{pp:64000}}]
  },
+
+  /* ---------- VIVI TRAFUL + BOSQUE SUMERGIDO ---------- */
+  "vivi-traful":{
+    nombre:"Viví Traful + Bosque Sumergido (opcional)", subt:"Siete Lagos · Villa Traful · Lago Traful", tag:"Ruta",
+    desc:"Día completo por el Camino de los Siete Lagos hasta Villa Traful, con 4 horas de tiempo libre y navegación opcional al Bosque Sumergido.",
+    relacionadas:["san-martin","villa-bayo"],
+    closedDow:[0,1,3,5],
+    detalle:"Te invitamos a descubrir uno de los rincones más fascinantes de la Patagonia, en un recorrido que combina lagos de aguas cristalinas, montañas imponentes, bosques y paisajes que parecen sacados de una postal.\n\nPartiremos desde Bariloche por la emblemática Ruta Nacional 40, rumbo a Villa La Angostura, donde realizaremos una breve parada para descansar y disfrutar del encanto de este pintoresco destino cordillerano.\n\nContinuaremos por el maravilloso Camino de los Siete Lagos, visitando los miradores de Lago Espejo y Lago Correntoso. Un recorrido rodeado de naturaleza, montañas y espejos de agua que regalan panorámicas únicas de la región.\n\nNuestro destino será Villa Traful, un pequeño paraíso patagónico rodeado de bosques y montañas, ideal para desconectarse y disfrutar de la tranquilidad de la naturaleza.\n\nComo actividad opcional, podrás vivir una experiencia diferente: una navegación por el Lago Traful a bordo de una embarcación semirrígida para descubrir el fascinante Bosque Sumergido. Un paisaje sorprendente donde antiguos árboles permanecen bajo las aguas cristalinas del lago, creando un escenario natural único (duración aproximada: 1 hora y 15 minutos).\n\nLuego tendrás tiempo libre para disfrutar de Villa Traful a tu ritmo: almorzar en alguno de sus restaurantes, recorrer sus rincones, contemplar el paisaje o relajarte junto a la playa, siempre que las condiciones climáticas lo permitan.\n\nPor la tarde iniciaremos el regreso a Bariloche, recorriendo la Ruta Provincial 65 y la Ruta Nacional 237. Durante el trayecto realizaremos algunas paradas para seguir disfrutando de los increíbles paisajes que hacen de la Patagonia un destino inolvidable.",
+    incluye:["Traslados desde y hacia hoteles céntricos", "Servicio de guía en español"],
+    notas:["Días de salida: martes, jueves y sábados.", "Horario de Pick Up (estimado): 08:30 hs.", "Horario de Drop Off (estimado): 18:00 hs.", "Día completo, con 4 horas de tiempo libre en Villa Traful.", "No incluye la navegación por el Bosque Sumergido (actividad opcional, se abona aparte).", "Reservas con mínimo 24 hs de anticipación."],
+    seasonal:false, traslado:false, horario:"08:30 hs",
+    i18n:{
+      en:{
+        nombre:"Viví Traful + Submerged Forest (optional)", subt:"Seven Lakes · Villa Traful · Lake Traful", tag:"Road trip",
+        desc:"A full day along the Seven Lakes Route to Villa Traful, with 4 hours of free time and an optional boat trip to the Submerged Forest.",
+        detalle:"Discover one of the most fascinating corners of Patagonia on a route that combines crystal-clear lakes, towering mountains, forests and postcard-perfect landscapes.\n\nWe leave Bariloche along the iconic National Route 40 towards Villa La Angostura, where we make a short stop to rest and enjoy the charm of this picturesque mountain town.\n\nWe continue along the wonderful Seven Lakes Route, visiting the Lake Espejo and Lake Correntoso viewpoints, surrounded by nature, mountains and lakes that offer unique views of the region.\n\nOur destination is Villa Traful, a small Patagonian paradise surrounded by forests and mountains, ideal for disconnecting and enjoying the peace of nature.\n\nAs an optional activity, you can sail Lake Traful on a rigid inflatable boat to discover the fascinating Submerged Forest: ancient trees that remain under the lake's crystal-clear water, creating a one-of-a-kind natural setting (approx. 1 hour 15 minutes).\n\nThen you'll have free time to enjoy Villa Traful at your own pace: have lunch at one of its restaurants, explore, take in the scenery or relax by the beach, weather permitting.\n\nIn the afternoon we head back to Bariloche along Provincial Route 65 and National Route 237, with a few stops along the way to keep enjoying the incredible landscapes that make Patagonia unforgettable.",
+        incluye:["Transfers from and to downtown hotels", "Spanish-speaking guide"],
+        notas:["Departure days: Tuesdays, Thursdays and Saturdays.", "Estimated pick-up time: 08:30 hs.", "Estimated drop-off time: 18:00 hs.", "Full day, with 4 hours of free time in Villa Traful.", "The Submerged Forest boat trip is not included (optional activity, paid separately).", "Bookings require at least 24 hs notice."],
+        opciones:{
+          tour:{
+            incluye:["Transfers from and to downtown hotels", "Spanish-speaking guide"],
+            notas:["Departure days: Tuesdays, Thursdays and Saturdays.", "Estimated pick-up time: 08:30 hs.", "Estimated drop-off time: 18:00 hs.", "Full day, with 4 hours of free time in Villa Traful.", "The Submerged Forest boat trip is not included (optional activity, paid separately).", "Bookings require at least 24 hs notice."],
+            cats:{pp:{label:"Per person"}}},
+        },
+      },
+      pt:{
+        nombre:"Viví Traful + Bosque Submerso (opcional)", subt:"Sete Lagos · Villa Traful · Lago Traful", tag:"Rota",
+        desc:"Um dia inteiro pela Estrada dos Sete Lagos até Villa Traful, com 4 horas de tempo livre e navegação opcional até o Bosque Submerso.",
+        detalle:"Convidamos você a descobrir um dos cantos mais fascinantes da Patagônia, em um passeio que combina lagos de águas cristalinas, montanhas imponentes, bosques e paisagens de cartão-postal.\n\nSaímos de Bariloche pela emblemática Rota Nacional 40 em direção a Villa La Angostura, onde fazemos uma breve parada para descansar e aproveitar o charme deste pitoresco destino de montanha.\n\nSeguimos pela maravilhosa Estrada dos Sete Lagos, visitando os mirantes dos lagos Espejo e Correntoso, rodeados de natureza, montanhas e espelhos d'água com vistas únicas da região.\n\nNosso destino é Villa Traful, um pequeno paraíso patagônico cercado de bosques e montanhas, ideal para desconectar e aproveitar a tranquilidade da natureza.\n\nComo atividade opcional, você pode navegar pelo Lago Traful em um bote semirrígido para descobrir o fascinante Bosque Submerso: árvores antigas que permanecem sob as águas cristalinas do lago, criando um cenário natural único (duração aproximada: 1 hora e 15 minutos).\n\nDepois, você terá tempo livre para aproveitar Villa Traful no seu ritmo: almoçar em algum dos restaurantes, passear, contemplar a paisagem ou relaxar na praia, se o clima permitir.\n\nÀ tarde voltamos para Bariloche pela Rota Provincial 65 e pela Rota Nacional 237, com algumas paradas para continuar aproveitando as paisagens incríveis que tornam a Patagônia inesquecível.",
+        incluye:["Traslados de e para hotéis do centro", "Guia em espanhol"],
+        notas:["Dias de saída: terças, quintas e sábados.", "Horário de Pick Up (estimado): 08:30 hs.", "Horário de Drop Off (estimado): 18:00 hs.", "Dia inteiro, com 4 horas de tempo livre em Villa Traful.", "Não inclui a navegação pelo Bosque Submerso (atividade opcional, paga à parte).", "Reservas com no mínimo 24 hs de antecedência."],
+        opciones:{
+          tour:{
+            incluye:["Traslados de e para hotéis do centro", "Guia em espanhol"],
+            notas:["Dias de saída: terças, quintas e sábados.", "Horário de Pick Up (estimado): 08:30 hs.", "Horário de Drop Off (estimado): 18:00 hs.", "Dia inteiro, com 4 horas de tempo livre em Villa Traful.", "Não inclui a navegação pelo Bosque Submerso (atividade opcional, paga à parte).", "Reservas com no mínimo 24 hs de antecedência."],
+            cats:{pp:{label:"Por pessoa"}}},
+        },
+      },
+    },
+    opciones:[{key:"tour",label:null,
+     incluye:["Traslados desde y hacia hoteles céntricos", "Servicio de guía en español"],
+     notas:["Días de salida: martes, jueves y sábados.", "Horario de Pick Up (estimado): 08:30 hs.", "Horario de Drop Off (estimado): 18:00 hs.", "Día completo, con 4 horas de tiempo libre en Villa Traful.", "No incluye la navegación por el Bosque Sumergido (actividad opcional, se abona aparte).", "Reservas con mínimo 24 hs de anticipación."],
+     cats:[{key:'pp',label:'Por persona',min:1}],precios:{pp:85000}}]
+  },
 
  /* ---------- EL BOLSON Y LAGO PUELO ---------- */
  "bolson-lago-puelo":{

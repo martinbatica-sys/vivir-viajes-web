@@ -17,7 +17,7 @@ const VALID_CHANNELS = ['mercadopago', 'whatsapp'];
 const VALID_EXCURSION_IDS = [
   null, 'la-cueva', 'eas', 'roca-negra', 'san-ramon', 'cabalgata-wesley', 'neumeyer',
   'circuito-chico', 'circuito-chico-campanario', 'villa-bayo', 'campo-tulipanes',
-  'san-martin', 'circuito-grande', 'bolson-lago-puelo', 'rafting-frontera',
+  'san-martin', 'circuito-grande', 'vivi-traful', 'bolson-lago-puelo', 'rafting-frontera',
   'rafting-villegas', 'kayak', 'tronador', 'isla-victoria', 'puerto-blest',
   'mini-cat', 'cerro-catedral', 'beer-experience-clasico', 'beer-experience-sunset',
   'nieve-al-limite', 'cerro-otto', 'elcruce',
